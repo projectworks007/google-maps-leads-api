@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Maps email extractor API: business e-mails with a deliverability grade</title>
+<meta name="description" content="Google Maps email extractor API: get the e-mail addresses local businesses publish on their own websites, with a high, medium or low deliverability grade (MX, SPF, DMARC), as JSON. Free Basic plan.">
+<link rel="canonical" href="https://projectworks007.github.io/google-maps-leads-api/google-maps-email-extractor-api.html">
+<style>body{font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:860px;margin:0 auto;padding:24px 18px;color:#1d2330}a{color:#0b5bd3}h1{font-size:1.9em;line-height:1.2;margin:.2em 0 .4em}h2{margin-top:1.8em}pre{background:#f3f5f8;border:1px solid #dde2ea;border-radius:6px;padding:12px;overflow-x:auto;font-size:.88em}code{font-family:ui-monospace,Consolas,monospace}table{border-collapse:collapse;width:100%;margin:.6em 0}th,td{border:1px solid #dde2ea;padding:6px 9px;text-align:left;vertical-align:top}th{background:#f3f5f8}.cta{display:inline-block;background:#0b5bd3;color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none;font-weight:600;margin:6px 0}.lead{font-size:1.1em}nav{font-size:.92em;margin-bottom:12px}footer{margin-top:3em;font-size:.85em;color:#5a6475;border-top:1px solid #dde2ea;padding-top:12px}dt{font-weight:600;margin-top:.8em}dd{margin-left:0}</style>
+</head>
+<body>
+<nav><a href="./">Google Maps Leads API</a> · <a href="./#pages">All pages</a></nav>
+<h1>Google Maps email extractor API</h1>
+<p class="lead">Search Google Maps, get the businesses, and get the e-mail addresses each one publishes on its own website, best address first and graded high, medium or low for deliverability. One GET request, JSON back.</p>
+<p><a class="cta" href="https://rapidapi.com/highbrowfame/api/google-maps-leads-api-emails-phones-socials">Try it free: 10 calls a month</a></p>
+<h2>A sample answer</h2>
+<p>An example answer for &quot;coffee shops in Austin, TX&quot; from the API description (second business), with the e-mail fields:</p>
+<pre><code>{
+  &quot;query&quot;: &quot;coffee shops in Austin, TX&quot;,
+  &quot;results&quot;: [
+    {
+      &quot;name&quot;: &quot;Mozart's Coffee Roasters&quot;,
+      &quot;category&quot;: &quot;Coffee shop&quot;,
+      &quot;website&quot;: &quot;https://mozartscoffee.com/&quot;,
+      &quot;primaryEmail&quot;: &quot;info@mozartscoffee.com&quot;,
+      &quot;primaryEmailType&quot;: &quot;domain&quot;,
+      &quot;emails&quot;: [
+        {
+          &quot;email&quot;: &quot;info@mozartscoffee.com&quot;,
+          &quot;type&quot;: &quot;domain&quot;,
+          &quot;grade&quot;: &quot;high&quot;
+        },
+        {
+          &quot;email&quot;: &quot;contact@mozartscoffee.com&quot;,
+          &quot;type&quot;: &quot;domain&quot;
+        }
+      ],
+      &quot;emailValidation&quot;: {
+        &quot;deliverability&quot;: &quot;high&quot;,
+        &quot;mxRecords&quot;: 1,
+        &quot;hasSpf&quot;: true,
+        &quot;hasDmarc&quot;: true,
+        &quot;smtpValid&quot;: null,
+        &quot;isCatchAll&quot;: null
+      },
+      &quot;hasContactForm&quot;: true
+    }
+  ],
+  &quot;note&quot;: &quot;second business only, fields shortened&quot;
+}</code></pre>
+<h2>How the e-mail fields work</h2>
+<table><tr><th>Field</th><th>Meaning</th></tr><tr><td>primaryEmail, primaryEmailType</td><td>The best address found (one on the business domain when there is one), and its type: <code>domain</code>, <code>role</code>, <code>personal</code> or <code>generic</code>. <code>null</code> when none was found.</td></tr><tr><td><code>emails</code></td><td>All addresses found, best first, each with <code>email</code> and <code>type</code>; the primary address also has a <code>grade</code> (high, medium or low).</td></tr><tr><td><code>emailValidation</code></td><td>The checks behind the grade: <code>deliverability</code>, <code>mxRecords</code>, <code>hasSpf</code>, <code>hasDmarc</code>, <code>smtpValid</code>, <code>isCatchAll</code>. <code>smtpValid</code> and <code>isCatchAll</code> are <code>null</code> when the mailbox check could not run, and the grade is then based on DNS checks only.</td></tr><tr><td><code>hasContactForm</code></td><td>The website has a contact form, useful when no e-mail is published.</td></tr></table>
+<h2>When there is no e-mail</h2>
+<p>Not every business has an e-mail address on its website. When none is found for any business you still get status 200 with the businesses and a note, and rows with <code>hasContactForm</code> set to <code>true</code> publish a contact form instead.</p>
+<h2>Faster, without e-mails</h2>
+<p>Set <code>emails=false</code> for a faster search: <code>primaryEmail</code>, <code>primaryEmailType</code>, <code>emails</code>, <code>emailValidation</code> and <code>hasContactForm</code> are left out.</p>
+<h2>Send responsibly</h2>
+<p>Addresses are the public contact addresses businesses publish on their own websites. Use the data for lawful business-to-business contact and check the rules of the recipient's country (for example GDPR, CAN-SPAM) before you send e-mail.</p>
+<h2>Quick start</h2>
+<p>Subscribe to the free Basic plan on the listing's Pricing tab, copy your <code>x-rapidapi-key</code> from the code snippet in the playground, then:</p>
+<pre><code>curl --get "https://google-maps-leads-api-emails-phones-socials.p.rapidapi.com/maps/leads" \
+  --data-urlencode "query=dentists in Austin, TX" \
+  --data-urlencode "limit=3" \
+  -H "x-rapidapi-key: YOUR_KEY" \
+  -H "x-rapidapi-host: google-maps-leads-api-emails-phones-socials.p.rapidapi.com"</code></pre>
+<pre><code>import requests
+
+r = requests.get(
+    "https://google-maps-leads-api-emails-phones-socials.p.rapidapi.com/maps/leads",
+    params={"query": "dentists in Austin, TX", "limit": 3},
+    headers={"x-rapidapi-key": "YOUR_KEY", "x-rapidapi-host": "google-maps-leads-api-emails-phones-socials.p.rapidapi.com"},
+    timeout=180,
+)
+for b in r.json()["results"]:
+    print(b["name"], b.get("leadScore"), b.get("leadReadiness"))</code></pre>
+<h2>Questions</h2>
+<dl><dt>Where do the e-mail addresses come from?</dt><dd>They are the public contact addresses businesses publish on their own websites. Not every business has one.</dd><dt>What does the deliverability grade mean?</dt><dd>The grade is high, medium or low, set on the primary address. The checks behind it are in emailValidation: deliverability, mxRecords, hasSpf, hasDmarc, smtpValid and isCatchAll.</dd><dt>Can I skip the e-mail check?</dt><dd>Yes. emails=false is faster and leaves the e-mail fields out.</dd><dt>Is there a free plan?</dt><dd>Yes. The Basic plan is free with 10 calls a month and is a hard limit: when they are used up, further calls are refused until the monthly period renews or you move to a bigger plan.</dd></dl>
+<h2>Plans</h2>
+<table><tr><th>Plan</th><th>Price per month</th><th>Calls per month</th><th>Extra calls</th></tr><tr><td>Basic</td><td>free</td><td>10</td><td>not possible (hard limit)</td></tr><tr><td>Pro</td><td>US$9.99</td><td>200</td><td>US$0.05 each</td></tr><tr><td>Ultra</td><td>US$29.99</td><td>700</td><td>US$0.05 each</td></tr><tr><td>Mega</td><td>US$99.99</td><td>2,500</td><td>US$0.05 each</td></tr></table>
+<p>One call is one search. It returns up to 20 businesses, and usually fewer when the e-mail check is on, because one request has about 110 seconds. Plans as listed on 8 December 2026.</p>
+<p><a class="cta" href="https://rapidapi.com/highbrowfame/api/google-maps-leads-api-emails-phones-socials">Get your free key</a></p>
+<p>Prefer pay per result? <a href="https://apify.com/highbrow_fame/google-maps-email-extractor">Run it on Apify</a>: the same business leads are available there as pay per result on the Apify Store.</p>
+<p>Related: <a href="google-maps-scraper-api.html">Google Maps scraper API</a> · <a href="business-leads-api.html">Business leads API with a lead score</a> · <a href="local-business-phone-and-website-api.html">Local business phone and website API</a> · <a href="google-maps-social-media-links-api.html">Social media links for local businesses, as JSON</a> · <a href="google-maps-api-limits-and-errors.html">Google Maps leads API: limits, errors and empty results</a></p>
+<footer>Independent API, not affiliated with or endorsed by Google, the businesses it lists or any brand named on this site. The Pricing tab of the listing always shows the current plans.</footer>
+</body>
+</html>
