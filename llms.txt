@@ -1,0 +1,43 @@
+# Google Maps Leads API
+
+> Send a search such as "dentists in Austin, TX" and get up to 20 businesses as JSON: address, phone, website, e-mail addresses with a deliverability grade, social links, rating and a lead score from 0 to 100. Sold on RapidAPI with a free Basic plan (10 calls a month).
+
+## Endpoint (GET, headers x-rapidapi-key and x-rapidapi-host)
+
+- https://google-maps-leads-api-emails-phones-socials.p.rapidapi.com/maps/leads?query=...&limit=1..20&emails=true|false&socials=true|false&language=en
+- Header x-rapidapi-host: google-maps-leads-api-emails-phones-socials.p.rapidapi.com
+- GET /maps/sites describes the endpoint, its limits and all fields.
+- Listing: https://rapidapi.com/highbrowfame/api/google-maps-leads-api-emails-phones-socials
+
+## Parameters
+
+- query (required): what to look for and where, 3 to 200 characters, e.g. dentists in Austin, TX. A link is refused.
+- limit: 1 to 20, default 10.
+- emails: true (default) reads each business website for e-mail addresses; false is faster and leaves the e-mail fields out.
+- socials: true (default) adds social links; false leaves socialMedia out.
+- language: 2-letter code of the Google Maps listing, default en (47 codes).
+
+## Time
+
+A search takes about 70 seconds to start and 5 to 8 seconds per business; after about 110 seconds it returns the businesses it has, with a note; 504 after about 160 seconds. Use a client timeout of 180 seconds.
+
+## Plans (as listed on 8 December 2026)
+
+- Basic: free, 10 calls a month, extra calls not possible (hard limit)
+- Pro: US$9.99, 200 calls a month, extra calls US$0.05 each
+- Ultra: US$29.99, 700 calls a month, extra calls US$0.05 each
+- Mega: US$99.99, 2,500 calls a month, extra calls US$0.05 each
+
+## Also on Apify (pay per result on the Apify Store)
+
+- https://apify.com/highbrow_fame/google-maps-email-extractor
+
+## Pages
+
+- [Home](https://projectworks007.github.io/google-maps-leads-api/)
+- [Google Maps scraper API](https://projectworks007.github.io/google-maps-leads-api/google-maps-scraper-api.html)
+- [Google Maps email extractor API](https://projectworks007.github.io/google-maps-leads-api/google-maps-email-extractor-api.html)
+- [Business leads API with a lead score](https://projectworks007.github.io/google-maps-leads-api/business-leads-api.html)
+- [Local business phone and website API](https://projectworks007.github.io/google-maps-leads-api/local-business-phone-and-website-api.html)
+- [Social media links for local businesses, as JSON](https://projectworks007.github.io/google-maps-leads-api/google-maps-social-media-links-api.html)
+- [Google Maps leads API: limits, errors and empty results](https://projectworks007.github.io/google-maps-leads-api/google-maps-api-limits-and-errors.html)
