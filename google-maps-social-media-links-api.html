@@ -12,28 +12,28 @@
 <nav><a href="./">Google Maps Leads API</a> · <a href="./#pages">All pages</a></nav>
 <h1>Social media links for local businesses, as JSON</h1>
 <p class="lead">For each business in a Google Maps search, the API returns the Facebook, Instagram, LinkedIn, X, YouTube and TikTok links found on its website, each a link or null.</p>
-<p><a class="cta" href="https://rapidapi.com/highbrowfame/api/google-maps-leads-api-emails-phones-socials">Try it free: 10 calls a month</a></p>
+<p><a class="cta" href="https://rapidapi.com/highbrowfame/api/google-maps-leads-api-emails-phones-socials">Try it free: 100 companies a month</a></p>
 <h2>A sample answer</h2>
-<p>A real answer from 8 December 2026 for &quot;coffee shops in Austin, TX&quot;, first business, with the social fields:</p>
+<p>A real answer from 25 December 2026 for &quot;coffee shops in Austin, TX&quot;, one of three businesses, with the social fields:</p>
 <pre><code>{
   &quot;query&quot;: &quot;coffee shops in Austin, TX&quot;,
   &quot;count&quot;: 3,
   &quot;results&quot;: [
     {
-      &quot;name&quot;: &quot;Jo's Coffee – South Congress&quot;,
-      &quot;category&quot;: &quot;Coffee shop&quot;,
-      &quot;website&quot;: &quot;https://www.joscoffee.com/south-congress-jos&quot;,
+      &quot;name&quot;: &quot;Bennu Coffee on Congress&quot;,
+      &quot;category&quot;: &quot;Cafe&quot;,
+      &quot;website&quot;: &quot;http://www.bennucoffee.com/&quot;,
       &quot;socialMedia&quot;: {
-        &quot;facebook&quot;: &quot;https://www.facebook.com/joscoffee&quot;,
-        &quot;instagram&quot;: &quot;https://www.instagram.com/joscoffee&quot;,
+        &quot;facebook&quot;: &quot;https://facebook.com/BennuCoffeeEast&quot;,
+        &quot;instagram&quot;: &quot;https://instagram.com/bennucoffee&quot;,
         &quot;linkedin&quot;: null,
-        &quot;twitter&quot;: null,
+        &quot;twitter&quot;: &quot;https://twitter.com/BennuCoffeeEast&quot;,
         &quot;youtube&quot;: null,
         &quot;tiktok&quot;: null
       },
-      &quot;rating&quot;: 4.4,
-      &quot;reviewCount&quot;: 2022,
-      &quot;leadScore&quot;: 70,
+      &quot;rating&quot;: 4.5,
+      &quot;reviewCount&quot;: 1629,
+      &quot;leadScore&quot;: 76,
       &quot;leadReadiness&quot;: &quot;hot&quot;
     }
   ]
@@ -42,16 +42,16 @@
 <table><tr><th>Field</th><th>Meaning</th></tr><tr><td>facebook, instagram, linkedin, twitter, youtube, tiktok</td><td>Each a link or <code>null</code>. <code>twitter</code> holds the X link.</td></tr></table>
 <p>The links are read from the business's own website. Set <code>socials=false</code> to leave <code>socialMedia</code> out.</p>
 <h2>Another example</h2>
-<p>From the API description, a second coffee shop where five of the six links were found:</p>
+<p>From the API description, a plumbing company where five of the six links were found:</p>
 <pre><code>{
-  &quot;name&quot;: &quot;Mozart's Coffee Roasters&quot;,
+  &quot;name&quot;: &quot;Brothers Plumbing, Heating &amp; Electric&quot;,
   &quot;socialMedia&quot;: {
-    &quot;facebook&quot;: &quot;https://www.facebook.com/MozartsCoffeeRoasters&quot;,
-    &quot;instagram&quot;: &quot;https://www.instagram.com/mozartscoffee&quot;,
-    &quot;linkedin&quot;: &quot;https://www.linkedin.com/company/mozart&quot;,
-    &quot;twitter&quot;: &quot;https://twitter.com/mozartscoffee&quot;,
-    &quot;youtube&quot;: null,
-    &quot;tiktok&quot;: &quot;https://www.tiktok.com/@mozarts_coffee&quot;
+    &quot;facebook&quot;: &quot;https://www.facebook.com/BrothersPlumbingHeatingElectric&quot;,
+    &quot;instagram&quot;: &quot;https://www.instagram.com/brothers_plumbing&quot;,
+    &quot;linkedin&quot;: &quot;https://www.linkedin.com/company/brothers-plumbing-heating-and-electric&quot;,
+    &quot;twitter&quot;: &quot;https://x.com/brotherplumbing&quot;,
+    &quot;youtube&quot;: &quot;https://www.youtube.com/user/brothersplumbing&quot;,
+    &quot;tiktok&quot;: null
   }
 }</code></pre>
 <h2>Use it for</h2>
@@ -74,10 +74,10 @@ r = requests.get(
 for b in r.json()["results"]:
     print(b["name"], b.get("leadScore"), b.get("leadReadiness"))</code></pre>
 <h2>Questions</h2>
-<dl><dt>Which networks are covered?</dt><dd>Facebook, Instagram, LinkedIn, X, YouTube and TikTok.</dd><dt>Where do the links come from?</dt><dd>They are read from the business's own website.</dd><dt>Can I leave them out?</dt><dd>Yes. socials=false leaves socialMedia out.</dd><dt>Is there a free plan?</dt><dd>Yes. The Basic plan is free with 10 calls a month and is a hard limit: when they are used up, further calls are refused until the monthly period renews or you move to a bigger plan.</dd></dl>
+<dl><dt>Which networks are covered?</dt><dd>Facebook, Instagram, LinkedIn, X, YouTube and TikTok.</dd><dt>Where do the links come from?</dt><dd>They are read from the business's own website.</dd><dt>Can I leave them out?</dt><dd>Yes. socials=false leaves socialMedia out.</dd><dt>Is there a free plan?</dt><dd>Yes. The Basic plan is free with 100 companies in up to 10 searches a month and is a hard limit: when they are used up, further calls are refused until the monthly period renews or you move to a bigger plan.</dd></dl>
 <h2>Plans</h2>
-<table><tr><th>Plan</th><th>Price per month</th><th>Calls per month</th><th>Extra calls</th></tr><tr><td>Basic</td><td>free</td><td>10</td><td>not possible (hard limit)</td></tr><tr><td>Pro</td><td>US$9.99</td><td>200</td><td>US$0.05 each</td></tr><tr><td>Ultra</td><td>US$29.99</td><td>700</td><td>US$0.05 each</td></tr><tr><td>Mega</td><td>US$99.99</td><td>2,500</td><td>US$0.05 each</td></tr></table>
-<p>One call is one search. It returns up to 20 businesses, and usually fewer when the e-mail check is on, because one request has about 110 seconds. Plans as listed on 8 December 2026.</p>
+<table><tr><th>Plan</th><th>Price per month</th><th>Companies per month</th><th>Searches per month (cap)</th><th>Extra companies</th></tr><tr><td>Basic</td><td>free</td><td>100</td><td>10</td><td>not possible (hard limit)</td></tr><tr><td>Pro</td><td>US$9</td><td>1,000</td><td>250</td><td>US$0.010 each</td></tr><tr><td>Ultra</td><td>US$29</td><td>4,000</td><td>800</td><td>US$0.008 each</td></tr><tr><td>Mega</td><td>US$79</td><td>12,000</td><td>2,200</td><td>US$0.007 each</td></tr></table>
+<p>Plans count the companies you get, with a monthly search cap. One search returns up to 20 businesses. Ask for 10 and get 7: 7 count. A search that finds nothing uses no companies, but counts as one search. Plans as listed on 25 December 2026.</p>
 <p><a class="cta" href="https://rapidapi.com/highbrowfame/api/google-maps-leads-api-emails-phones-socials">Get your free key</a></p>
 <p>Prefer pay per result? <a href="https://apify.com/highbrow_fame/google-maps-email-extractor">Run it on Apify</a>: the same business leads are available there as pay per result on the Apify Store.</p>
 <p>Related: <a href="google-maps-scraper-api.html">Google Maps scraper API</a> · <a href="google-maps-email-extractor-api.html">Google Maps email extractor API</a> · <a href="business-leads-api.html">Business leads API with a lead score</a> · <a href="local-business-phone-and-website-api.html">Local business phone and website API</a> · <a href="google-maps-api-limits-and-errors.html">Google Maps leads API: limits, errors and empty results</a></p>
