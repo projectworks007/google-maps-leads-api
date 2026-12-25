@@ -1,6 +1,6 @@
 # Google Maps Leads API
 
-> Send a search such as "dentists in Austin, TX" and get up to 20 businesses as JSON: address, phone, website, e-mail addresses with a deliverability grade, social links, rating and a lead score from 0 to 100. Sold on RapidAPI with a free Basic plan (10 calls a month).
+> Send a search such as "dentists in Austin, TX" and get up to 20 businesses as JSON: address, phone, website, e-mail addresses with a deliverability grade, social links, rating and a lead score from 0 to 100. Sold on RapidAPI with a free Basic plan (100 companies a month).
 
 ## Endpoint (GET, headers x-rapidapi-key and x-rapidapi-host)
 
@@ -13,20 +13,20 @@
 
 - query (required): what to look for and where, 3 to 200 characters, e.g. dentists in Austin, TX. A link is refused.
 - limit: 1 to 20, default 10.
-- emails: true (default) reads each business website for e-mail addresses; false is faster and leaves the e-mail fields out.
+- emails: true (default) reads each business website for e-mail addresses; false leaves the e-mail fields out; with socials=false as well the search is fastest.
 - socials: true (default) adds social links; false leaves socialMedia out.
 - language: 2-letter code of the Google Maps listing, default en (47 codes).
 
 ## Time
 
-A search takes about 70 seconds to start and 5 to 8 seconds per business; after about 110 seconds it returns the businesses it has, with a note; 504 after about 160 seconds. Use a client timeout of 180 seconds.
+A search usually takes 10 to 60 seconds; 503 when Google Maps does not load, 504 after about 160 seconds. Use a client timeout of 180 seconds.
 
-## Plans (as listed on 8 December 2026)
+## Plans (as listed on 25 December 2026)
 
-- Basic: free, 10 calls a month, extra calls not possible (hard limit)
-- Pro: US$9.99, 200 calls a month, extra calls US$0.05 each
-- Ultra: US$29.99, 700 calls a month, extra calls US$0.05 each
-- Mega: US$99.99, 2,500 calls a month, extra calls US$0.05 each
+- Basic: free, 100 companies in up to 10 searches a month, extra companies not possible (hard limit)
+- Pro: US$9, 1,000 companies in up to 250 searches a month, extra companies US$0.010 each
+- Ultra: US$29, 4,000 companies in up to 800 searches a month, extra companies US$0.008 each
+- Mega: US$79, 12,000 companies in up to 2,200 searches a month, extra companies US$0.007 each
 
 ## Also on Apify (pay per result on the Apify Store)
 
