@@ -12,7 +12,7 @@
 <body>
 <nav><a href="./">Google Maps Leads API</a> · <a href="./#pages">All pages</a></nav>
 <h1>Google Maps Leads API</h1>
-<p class="lead">Send a search like "dentists in Austin, TX" and get back up to 20 businesses as JSON, each with address, phone, website, e-mail addresses with a deliverability grade, social links, rating and a lead score from 0 to 100. Phone numbers and ratings come from the Google Maps listing; e-mail addresses and social links are read from the business's own website. Free Basic plan with 10 calls a month.</p>
+<p class="lead">Send a search like "dentists in Austin, TX" and get back up to 20 businesses as JSON, each with address, phone, website, e-mail addresses with a deliverability grade, social links, rating and a lead score from 0 to 100. Phone numbers and ratings come from the Google Maps listing; e-mail addresses and social links are read from the business's own website. Free Basic plan with 100 companies a month.</p>
 <p><a class="cta" href="https://rapidapi.com/highbrowfame/api/google-maps-leads-api-emails-phones-socials">Try it free on RapidAPI</a></p>
 <h2>How it works</h2>
 <ol><li>Subscribe to the free Basic plan on the Pricing tab of the listing.</li><li>Copy your <code>x-rapidapi-key</code> from the code snippet in the playground.</li><li>Call <code>GET /maps/leads</code> with a <code>query</code>.</li></ol>
@@ -36,8 +36,8 @@ for b in r.json()["results"]:
 <h2>What people build with it</h2>
 <ul><li>Lead lists for agencies and freelancers: "dentists in Austin with a domain e-mail and a lead score of 70 or more"</li><li>Local-business outreach tools that start with the hot leads and fall back to the contact form when no e-mail is published</li><li>Market maps of a city or a trade: how many businesses, which ratings, which website technology</li><li>CRM enrichment that fills in the website, e-mail, socials and category of a business list</li></ul>
 <h2>Plans</h2>
-<table><tr><th>Plan</th><th>Price per month</th><th>Calls per month</th><th>Extra calls</th></tr><tr><td>Basic</td><td>free</td><td>10</td><td>not possible (hard limit)</td></tr><tr><td>Pro</td><td>US$9.99</td><td>200</td><td>US$0.05 each</td></tr><tr><td>Ultra</td><td>US$29.99</td><td>700</td><td>US$0.05 each</td></tr><tr><td>Mega</td><td>US$99.99</td><td>2,500</td><td>US$0.05 each</td></tr></table>
-<p>One call is one search. It returns up to 20 businesses, and usually fewer when the e-mail check is on, because one request has about 110 seconds. Plans as listed on 8 December 2026.</p>
+<table><tr><th>Plan</th><th>Price per month</th><th>Companies per month</th><th>Searches per month (cap)</th><th>Extra companies</th></tr><tr><td>Basic</td><td>free</td><td>100</td><td>10</td><td>not possible (hard limit)</td></tr><tr><td>Pro</td><td>US$9</td><td>1,000</td><td>250</td><td>US$0.010 each</td></tr><tr><td>Ultra</td><td>US$29</td><td>4,000</td><td>800</td><td>US$0.008 each</td></tr><tr><td>Mega</td><td>US$79</td><td>12,000</td><td>2,200</td><td>US$0.007 each</td></tr></table>
+<p>Plans count the companies you get, with a monthly search cap. One search returns up to 20 businesses. Ask for 10 and get 7: 7 count. A search that finds nothing uses no companies, but counts as one search. Plans as listed on 25 December 2026.</p>
 <p><a class="cta" href="https://rapidapi.com/highbrowfame/api/google-maps-leads-api-emails-phones-socials">Get your free key</a></p>
 <p>Prefer pay per result? <a href="https://apify.com/highbrow_fame/google-maps-email-extractor">Run it on Apify</a>: the same business leads are available there as pay per result on the Apify Store.</p>
 <footer>Independent API, not affiliated with or endorsed by Google, the businesses it lists or any brand named on this site. The Pricing tab of the listing always shows the current plans.</footer>
